@@ -1,0 +1,12 @@
+{
+  "name": "salam",
+  "version": "1.0.0",
+  "description": "سایت سلام با چت ساده",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2"
+  }
+}

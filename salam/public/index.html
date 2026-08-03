@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>💬 سلام</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+            background: radial-gradient(circle at top left, #0b0b2a, #1a1a3e);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .glass {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            border-radius: 40px;
+            padding: 30px 28px;
+            width: 100%;
+            max-width: 500px;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8);
+            transition: 0.4s;
+        }
+
+        .glass:hover {
+            box-shadow: 0 0 60px rgba(108, 99, 255, 0.15);
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 2.4rem;
+            color: #fff;
+            text-shadow: 0 0 20px rgba(108, 99, 255, 0.4);
+            margin-bottom: 20px;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        input,
+        button {
+            width: 100%;
+            padding: 14px 16px;
+            margin: 6px 0;
+            border: none;
+            border-radius: 60px;
+            font-size: 15px;
+            transition: 0.3s;
+            outline: none;
+        }
+
+        input {
+            background: rgba(255, 255, 255, 0.05);
+            color: #f0f0ff;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        input:focus {
+            border-color: #6c63ff;
+            box-shadow: 0 0 25px rgba(108, 99, 255, 0.1);
+        }
+
+        button {
+            background: linear-gradient(145deg, #6c63ff, #b06ab3);
+            color: #fff;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 4px 25px rgba(108, 99, 255, 0.2);
+        }
+
+        button:hover {
+            transform: scale(1.02);
+            box-shadow: 0 8px 40px rgba(108, 99, 255, 0.3);
+        }
+
+        .status {
+            text-align: center;
+            color: rgba(255, 255, 255, 0.3);
+            font-size: 13px;
+            margin: 8px 0;
+        }
+
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+
+        .top-bar span {
+            color: #fff;
+            font-weight: 600;
+        }
+
+        .logout-btn {
+            width: auto;
+            padding: 6px 20px;
+            background: rgba(255, 70, 70, 0.15);
+            color: #ff6b6b;
+            border: 1px solid rgba(255, 70, 70, 0.1);
+            box-shadow: none;
+            border-radius: 40px;
+            font-size: 13px;
+        }
+
+        .logout-btn:hover {
+            background: rgba(255, 70, 70, 0.25);
+        }
+
+        .user-list {
+            max-height: 180px;
+            overflow-y: auto;
+            margin: 12px 0;
+        }
+
+        .user-list::-webkit-scrollbar {
+            width: 4px;
+        }
+        .user-list::-webkit-scrollbar-thumb {
+            background: rgba(108, 99, 255, 0.3);
+            border-radius: 20px;
+        }
+
+        .user-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 14px;
+            margin: 5px 0;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 60px;
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            transition: 0.3s;
+        }
+
+        .user-row:hover {
+            background: rgba(255, 255, 255, 0.06);
+            border-color: rgba(108, 99, 255, 0.15);
+        }
+
+        .user-row span {
+            color: #e8e8ff;
+        }
+
+        .user-row button {
+            width: auto;
+            padding: 5px 18px;
+            background: rgba(108, 99, 255, 0.12);
+            color: #b8b0ff;
+            border: 1px solid rgba(108, 99, 255, 0.08);
+            box-shadow: none;
+            font-size: 13px;
+            border-radius: 40px;
+        }
+
+        .user-row button:hover {
+            background: rgba(108, 99, 255, 0.25);
+        }
+
+        .chat-box {
+            max-height: 250px;
+            overflow-y: auto;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 24px;
+            padding: 14px;
+            margin: 10px 0;
+        }
+
+        .msg {
+            padding: 8px 15px;
+            margin: 5px 0;
+            border-radius: 20px;
+            max-width: 80%;
+            font-size: 14px;
+            animation: fade 0.3s ease;
+        }
+
+        .msg.sent {
+            background: linear-gradient(145deg, #6c63ff, #8b6fd0);
+            color: #fff;
+            margin-left: auto;
+            border-bottom-right-radius: 4px;
+        }
+
+        .msg.received {
+            background: rgba(255, 255, 255, 0.06);
+            color: #ddd;
+            margin-right: auto;
+            border-bottom-left-radius: 4px;
+        }
+
+        .msg small {
+            display: block;
+            font-size: 9px;
+            opacity: 0.3;
+            margin-top: 4px;
+        }
+
+        @keyframes fade {
+            0% {
+                opacity: 0;
+                transform: translateY(8px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .chat-input {
+            display: flex;
+            gap: 10px;
+        }
+
+        .chat-input input {
+            flex: 1;
+            padding: 12px 16px;
+        }
+
+        .chat-input button {
+            width: auto;
+            padding: 12px 24px;
+            border-radius: 60px;
+        }
+
+        .back-btn {
+            background: rgba(255, 255, 255, 0.04);
+            color: rgba(255, 255, 255, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            box-shadow: none;
+            width: auto;
+            padding: 5px 18px;
+            font-size: 13px;
+            border-radius: 40px;
+            margin-bottom: 10px;
+        }
+
+        .back-btn:hover {
+            background: rgba(255, 255, 255, 0.07);
+            transform: none;
+        }
+
+        .chat-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .chat-header span {
+            color: #c8c0ff;
+            font-weight: 600;
+        }
+
+        .footer-text {
+            text-align: center;
+            margin-top: 18px;
+            color: rgba(255, 255, 255, 0.08);
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="glass" id="app">
+
+        <h1>💬 سلام</h1>
+
+        <!-- لاگین -->
+        <div id="loginSec">
+            <input type="text" id="user" placeholder="👤 نام کاربری" />
+            <input type="password" id="pass" placeholder="🔒 رمز عبور" />
+            <button onclick="login()">✨ ورود</button>
+            <div class="status" id="loginStatus"></div>
+        </div>
+
+        <!-- بخش اصلی -->
+        <div id="mainSec" class="hidden">
+
+            <div class="top-bar">
+                <span id="nameDisplay">👤 کاربر</span>
+                <button class="logout-btn" onclick="logout()">🚪 خروج</button>
+            </div>
+
+            <input type="text" id="search" placeholder="🔍 جستجوی کاربر..." oninput="searchUsers()" />
+
+            <div class="user-list" id="userList"></div>
+
+            <!-- پنجره چت -->
+            <div id="chatSec" class="hidden">
+                <button class="back-btn" onclick="closeChat()">↩ بازگشت</button>
+                <div class="chat-header">
+                    <span id="chatWith">💎 چت با: </span>
+                </div>
+                <div class="chat-box" id="chatBox">
+                    <div class="status">💬 پیامی نیست</div>
+                </div>
+                <div class="chat-input">
+                    <input type="text" id="chatInput" placeholder="پیامت رو بنویس..." onkeydown="if(event.key==='Enter') sendMsg()" />
+                    <button onclick="sendMsg()">📤</button>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="footer-text">✨ Storys Interactive ✨</div>
+    </div>
+
+    <script>
+        let me = null,
+            target = null,
+            allUsers = [];
+
+        async function login() {
+            const username = document.getElementById('user').value.trim();
+            const password = document.getElementById('pass').value.trim();
+            const status = document.getElementById('loginStatus');
+
+            if (!username || !password) {
+                status.textContent = '❌ همه رو پر کن!';
+                return;
+            }
+
+            const res = await fetch('/login', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ username, password })
+            });
+            const user = await res.json();
+
+            if (!user) {
+                status.textContent = '❌ نام یا رمز اشتباه!';
+                return;
+            }
+
+            me = user;
+            document.getElementById('loginSec').classList.add('hidden');
+            document.getElementById('mainSec').classList.remove('hidden');
+            document.getElementById('nameDisplay').textContent = '👤 ' + user.name;
+            status.textContent = '';
+            loadUsers();
+        }
+
+        async function loadUsers() {
+            const res = await fetch('/users', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ userId: me.id })
+            });
+            allUsers = await res.json();
+            renderUsers();
+        }
+
+        function renderUsers(filter = '') {
+            const list = document.getElementById('userList');
+            const filtered = allUsers.filter(u => u.name.includes(filter) || u.username.includes(filter));
+            if (!filtered.length) {
+                list.innerHTML = '<div class="status">🧐 کسی پیدا نشد</div>';
+                return;
+            }
+            list.innerHTML = filtered.map(u => `
+                    <div class="user-row">
+                        <span>✨ ${u.name}</span>
+                        <button onclick="startChat(${u.id})">💬 چت</button>
+                    </div>
+                `).join('');
+        }
+
+        function searchUsers() {
+            renderUsers(document.getElementById('search').value.trim());
+        }
+
+        async function startChat(id) {
+            target = allUsers.find(u => u.id === id);
+            if (!target) return;
+            document.getElementById('chatSec').classList.remove('hidden');
+            document.getElementById('userList').innerHTML = '';
+            document.getElementById('search').value = '';
+            document.getElementById('chatWith').textContent = '💎 چت با: ' + target.name;
+            await loadMsgs();
+            document.getElementById('chatInput').focus();
+        }
+
+        async function loadMsgs() {
+            const res = await fetch('/messages', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ user1: me.id, user2: target.id })
+            });
+            const msgs = await res.json();
+            const box = document.getElementById('chatBox');
+            if (!msgs.length) {
+                box.innerHTML = '<div class="status">💬 هنوز پیامی نیست</div>';
+                return;
+            }
+            box.innerHTML = msgs.map(m => {
+                const sent = m.from === me.id;
+                const time = new Date(m.time).toLocaleTimeString('fa-IR', { hour: '2-digit', minute: '2-digit' });
+                return `<div class="msg ${sent ? 'sent' : 'received'}">
+                            ${m.text}
+                            <small>${time}</small>
+                        </div>`;
+            }).join('');
+            box.scrollTop = box.scrollHeight;
+        }
+
+        async function sendMsg() {
+            const input = document.getElementById('chatInput');
+            const text = input.value.trim();
+            if (!text || !target) return;
+
+            await fetch('/send', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ from: me.id, to: target.id, text })
+            });
+
+            input.value = '';
+            await loadMsgs();
+
+            setTimeout(async () => {
+                const replies = ['✨', '🔥', '💎', '🎮', '🚀', '⭐', '🌈', '💫'];
+                const reply = replies[Math.floor(Math.random() * replies.length)];
+                await fetch('/send', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ from: target.id, to: me.id, text: reply })
+                });
+                await loadMsgs();
+            }, 800 + Math.random() * 1200);
+        }
+
+        function closeChat() {
+            document.getElementById('chatSec').classList.add('hidden');
+            target = null;
+            loadUsers();
+        }
+
+        function logout() {
+            me = null;
+            target = null;
+            document.getElementById('loginSec').classList.remove('hidden');
+            document.getElementById('mainSec').classList.add('hidden');
+            document.getElementById('chatSec').classList.add('hidden');
+            document.getElementById('user').value = '';
+            document.getElementById('pass').value = '';
+            document.getElementById('search').value = '';
+            document.getElementById('loginStatus').textContent = '';
+        }
+
+        console.log('💬 سلام! آماده‌ای؟');
+    </script>
+
+</body>
+</html>
